@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>節能顧問部門 Skill 安裝包｜說明書</title>
+<style>
+  :root{
+    --bg:#0a0e17;
+    --panel:#111726;
+    --panel2:#0e1320;
+    --line:#1e2737;
+    --orange:#ff6a3d;
+    --orange-soft:#ff8a5c;
+    --blue:#3b6fff;
+    --green:#3ddc97;
+    --text:#e8ecf3;
+    --muted:#8b93a7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 28px 80px;
+  }
+
+  /* ===== Header ===== */
+  .header{
+    position:relative;
+    padding:34px 30px 26px;
+    margin:0 -28px 38px;
+    background:linear-gradient(180deg,#0d1322 0%,#0a0e17 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .header::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--orange),#b83a1f);
+  }
+  .brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .brand .logo{font-size:20px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+  .brand .logo .spark{color:var(--orange)}
+  .brand .tag{
+    font-size:12px;color:var(--orange-soft);border:1px solid #3a2418;
+    background:#1a0f0a;border-radius:20px;padding:4px 12px;letter-spacing:.5px;
+  }
+  .header h1{
+    font-size:38px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--orange),#ffb38a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:6px;
+  }
+  .header .sub{color:var(--muted);font-size:15px}
+
+  /* ===== Section ===== */
+  .sec-label{color:var(--orange);font-weight:700;font-size:15px;margin:34px 0 14px;letter-spacing:.5px}
+  .lead{font-size:30px;font-weight:800;letter-spacing:.5px;margin-bottom:12px}
+  .lead-sub{color:var(--muted);font-size:15px;max-width:760px}
+
+  /* ===== Install steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .step{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:16px 14px;position:relative;
+  }
+  .step .n{
+    width:24px;height:24px;border-radius:50%;background:var(--blue);
+    color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px;
+  }
+  .step .t{font-size:13px;color:var(--text)}
+  .rule{height:2px;background:linear-gradient(90deg,transparent,#caa44a,transparent);
+    border-radius:2px;margin:22px 0 26px;opacity:.5}
+
+  /* ===== Role cards ===== */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);opacity:.85;
+  }
+  .card .num{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px}
+  .card .row{display:flex;align-items:baseline;gap:10px;margin:3px 0 2px}
+  .card .name{font-size:19px;font-weight:800;color:#fff}
+  .card .skill{font-size:12px;color:var(--orange-soft);font-family:"SF Mono",Consolas,monospace}
+  .card .desc{font-size:13.5px;color:var(--muted);margin-top:4px}
+  .card .when{font-size:12.5px;color:#9aa3b8;margin-top:9px;padding-top:9px;border-top:1px dashed #232d40}
+  .card .when b{color:var(--green);font-weight:600}
+
+  /* core badge */
+  .card.core::before{background:linear-gradient(180deg,#ffb347,var(--orange));width:4px}
+  .card.core .name::after{
+    content:"核心";font-size:10px;font-weight:700;color:#0a0e17;background:var(--orange-soft);
+    border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle;
+  }
+
+  /* ===== Workflow ===== */
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .flow .ft{font-weight:700;font-size:15px;margin-bottom:10px;color:#fff}
+  .flow .ft .pill{font-size:11px;color:var(--muted);font-weight:500;margin-left:8px}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .node{
+    font-family:"SF Mono",Consolas,monospace;font-size:12.5px;color:var(--text);
+    background:#0c1120;border:1px solid var(--line);border-radius:7px;padding:6px 10px;white-space:nowrap;
+  }
+  .arr{color:var(--orange);font-weight:700}
+
+  /* ===== Customize cards ===== */
+  .ccards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ccard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative}
+  .ccard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--green);border-radius:2px}
+  .ccard .ct{font-weight:700;font-size:15px;margin-bottom:6px}
+  .ccard .cd{font-size:13px;color:var(--muted)}
+
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}
+  .foot b{color:var(--orange-soft)}
+
+  @media print{
+    body{background:#fff}
+    .page{max-width:none}
+    .card,.flow,.step,.ccard{break-inside:avoid}
+    .grid{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo"><span class="spark">✳</span> Claude</div>
+      <div class="tag">@energy_consultant_dept</div>
+    </div>
+    <h1>節能顧問部門 Skill 安裝包</h1>
+    <div class="sub">把 Claude 變成你的 專屬節能顧問團隊</div>
+  </div>
+
+  <!-- 使用說明 -->
+  <div class="sec-label">使用說明</div>
+  <div class="lead">這不是一個裝完就結束的工具，它是一整個顧問團隊。</div>
+  <div class="lead-sub">
+    9 個角色分工協作，涵蓋從台電用電資料解析、現況診斷、方案試算，到產出可送審的節能績效計畫書與提案簡報的完整流程。<br>
+    核心邏輯已經建好，剩下的是把你自己的客戶慣例與計算假設養進去——這個過程才真正讓它變成屬於你的節能顧問部門。
+  </div>
+
+  <!-- 安裝說明 -->
+  <div class="sec-label">安裝說明</div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="t">下載後開啟 Claude</div></div>
+    <div class="step"><div class="n">2</div><div class="t">點選 Customize ➞ Skills</div></div>
+    <div class="step"><div class="n">3</div><div class="t">右上角「+」號 Upload skill</div></div>
+    <div class="step"><div class="n">4</div><div class="t">逐一上傳 9 個角色子資料夾</div></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- 角色卡片 -->
+  <div class="sec-label">團隊成員｜9 個角色各司其職</div>
+  <div class="grid">
+
+    <div class="card core">
+      <div class="num">01</div>
+      <div class="row"><span class="name">顧問總監</span><span class="skill">consultant-director</span></div>
+      <div class="desc">所有任務的統籌大腦。判斷案子該怎麼跑、分派給哪個角色、最後審核每份產出是否合理。</div>
+      <div class="when"><b>何時呼叫：</b>接到客戶案子不知從何開始、要規劃流程、要驗收某份分析或報告時。</div>
+    </div>
+
+    <div class="card">
+      <div class="num">02</div>
+      <div class="row"><span class="name">用電解析師</span><span class="skill">load-analyst</span></div>
+      <div class="desc">讀台電 15 分鐘需量 CSV 與電費單，盤點契約容量、尖離峰輪廓、最高需量、超約次數與功率因數。</div>
+      <div class="when"><b>何時呼叫：</b>剛拿到客戶用電資料、要盤點能源使用現況時。所有案子的入口。</div>
+    </div>
+
+    <div class="card">
+      <div class="num">03</div>
+      <div class="row"><span class="name">方案研究員</span><span class="skill">program-researcher</span></div>
+      <div class="desc">查清楚台電需量反應措施規則、各電價方案、能源署能效基準、補助申請條件與 IPMVP 量測驗證規範。</div>
+      <div class="when"><b>何時呼叫：</b>評估方案前要先確認「規則到底怎麼算、哪種方案適用」時。</div>
+    </div>
+
+    <div class="card core">
+      <div class="num">04</div>
+      <div class="row"><span class="name">節能顧問</span><span class="skill">energy-consultant</span></div>
+      <div class="desc">把數據轉成專業判斷的核心腦。診斷現況有哪些用電／能源問題，提出設備、控制、負載調度的解決方向。</div>
+      <div class="when"><b>何時呼叫：</b>要下專業判斷、問「這客戶有什麼節能空間、該怎麼改善」時。</div>
+    </div>
+
+    <div class="card core">
+      <div class="num">05</div>
+      <div class="row"><span class="name">省電策略企劃</span><span class="skill">savings-planner</span></div>
+      <div class="desc">把改善方向量化成「能省多少電、省多少錢、減多少碳、多久回收」，並比較 2–3 個方案給出推薦。</div>
+      <div class="when"><b>何時呼叫：</b>要算節能量／回收年限、做方案 A/B/C 比較時。計算透明可驗算。</div>
+    </div>
+
+    <div class="card core">
+      <div class="num">06</div>
+      <div class="row"><span class="name">報告撰寫</span><span class="skill">report-writer</span></div>
+      <div class="desc">依固定的 ESCO 計畫書骨架與 Word 樣式體系，把分析、診斷、試算寫成可送審的正式報告（.docx）。</div>
+      <div class="when"><b>何時呼叫：</b>要出文件、寫節能績效補助計畫書／ESCO 送審報告時。</div>
+    </div>
+
+    <div class="card core">
+      <div class="num">07</div>
+      <div class="row"><span class="name">報告檢查</span><span class="skill">report-checker</span></div>
+      <div class="desc">報告撰寫的下游品管。送審前把關格式、Word 樣式、標題層級、表圖編號、用語口吻與計算一致性。</div>
+      <div class="when"><b>何時呼叫：</b>報告已出稿、送審前要驗收，輸出可逐項修正的檢查清單時。</div>
+    </div>
+
+    <div class="card">
+      <div class="num">08</div>
+      <div class="row"><span class="name">簡報製作</span><span class="skill">presentation-maker</span></div>
+      <div class="desc">把專業內容轉成決策者看得懂、會買單的版面。規劃提案／期中期末／評選簡報的結構與每頁重點。</div>
+      <div class="when"><b>何時呼叫：</b>要對客戶或主管口頭報告、整理成 PPT 時。</div>
+    </div>
+
+    <div class="card">
+      <div class="num">09</div>
+      <div class="row"><span class="name">專案經理</span><span class="skill">project-manager</span></div>
+      <div class="desc">讓進度、文件與期限不漏接。拆解工作流程、規劃台電／能源署申請與送件時程、整理交付與查核清單。</div>
+      <div class="when"><b>何時呼叫：</b>要排時程、查申請流程步驟、整理送件交付清單時。</div>
+    </div>
+
+  </div>
+
+  <!-- 工作流程 -->
+  <div class="sec-label">常見工作流程｜角色怎麼串起來</div>
+
+  <div class="flow">
+    <div class="ft">需量反應方案評估<span class="pill">輕量 · 快速試算省錢潛力</span></div>
+    <div class="chain">
+      <span class="node">load-analyst</span><span class="arr">➞</span>
+      <span class="node">program-researcher</span><span class="arr">➞</span>
+      <span class="node">savings-planner</span><span class="arr">➞</span>
+      <span class="node">report-writer</span><span class="arr">➞</span>
+      <span class="node">report-checker</span><span class="arr">➞</span>
+      <span class="node">project-manager</span>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="ft">ESCO 節能績效改善計畫<span class="pill">完整 · 從診斷到送審與簡報</span></div>
+    <div class="chain">
+      <span class="node">load-analyst</span><span class="arr">➞</span>
+      <span class="node">energy-consultant</span><span class="arr">➞</span>
+      <span class="node">program-researcher</span><span class="arr">➞</span>
+      <span class="node">savings-planner</span><span class="arr">➞</span>
+      <span class="node">report-writer</span><span class="arr">➞</span>
+      <span class="node">report-checker</span><span class="arr">➞</span>
+      <span class="node">presentation-maker</span><span class="arr">➞</span>
+      <span class="node">project-manager</span>
+    </div>
+  </div>
+
+  <!-- 養成 -->
+  <div class="sec-label">怎麼把它養得更貼合你</div>
+  <div class="ccards">
+    <div class="ccard"><div class="ct">計算假設</div><div class="cd">年運轉時數、平均電價、碳排放係數年度——填進去，所有試算就照你的基準走。</div></div>
+    <div class="ccard"><div class="ct">報告骨架</div><div class="cd">依不同補助案或客戶類型增減章節，直接跟 Claude 說「加進 report-writer 的 SKILL.md」。</div></div>
+    <div class="ccard"><div class="ct">檢查清單</div><div class="cd">把每次被退件的原因加進 report-checker，下次送審前自動幫你擋掉同樣的錯。</div></div>
+    <div class="ccard"><div class="ct">客戶慣例</div><div class="cd">台電 CSV 欄位規則、排除經常契約與週末、超約判定——已內建，也可隨客戶調整。</div></div>
+  </div>
+
+  <div class="foot">
+    Skill 就是純文字檔（<b>SKILL.md</b>），可隨時改。發現「這個輸出方式很對」，直接告訴 Claude 幫你寫進去，下次照同一套邏輯做事。
+  </div>
+
+</div>
+</body>
+</html>

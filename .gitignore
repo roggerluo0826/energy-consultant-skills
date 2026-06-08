@@ -1,0 +1,7 @@
+# Office 暫存鎖定檔
+~$*
+
+# 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini
